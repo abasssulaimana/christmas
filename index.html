@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silent Night 🕯️</title>
+
+<style>
+:root{
+  --gold:#ffd700;
+  --soft:#e6edf3;
+}
+
+/* ---------- GLOBAL ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"Georgia",serif;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1a2847,#050b18 70%);
+  color:white;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+/* ---------- STARS ---------- */
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+.star{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  opacity:.7;
+  animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.2}
+  to{opacity:1}
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+.container{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  animation:fadeIn 1.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.card{
+  max-width:900px;
+  width:100%;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(25px);
+  border-radius:40px;
+  padding:60px 40px;
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+  border:1px solid rgba(255,255,255,.2);
+  text-align:center;
+  transition:.6s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 50px 120px rgba(0,0,0,.75);
+}
+
+/* ---------- HEADER ---------- */
+.candle{
+  font-size:4rem;
+  animation:flicker 3s infinite;
+}
+
+@keyframes flicker{
+  0%,100%{text-shadow:0 0 20px #ff9b00}
+  50%{text-shadow:0 0 40px #ffb700}
+}
+
+h1{
+  margin-top:20px;
+  font-size:4rem;
+  letter-spacing:5px;
+  color:var(--gold);
+  text-shadow:0 0 25px rgba(255,215,0,.6);
+}
+
+.subtitle{
+  margin-top:10px;
+  font-style:italic;
+  color:#cfd8e3;
+  font-size:1.2rem;
+}
+
+/* ---------- LYRICS ---------- */
+.lyrics{
+  margin:50px auto;
+  max-width:650px;
+  font-size:1.35rem;
+  line-height:2.1;
+  color:var(--soft);
+}
+
+.lyrics span{
+  display:block;
+  opacity:0;
+  transform:translateY(10px);
+  transition:1s;
+}
+
+.lyrics span.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ---------- CONTROLS ---------- */
+.controls{
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:18px 55px;
+  border-radius:50px;
+  border:none;
+  font-size:1.4rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.play{
+  background:linear-gradient(135deg,#ffd700,#fff1a8);
+  color:#1a2847;
+  box-shadow:0 15px 40px rgba(255,215,0,.5);
+}
+
+.play.playing{
+  background:linear-gradient(135deg,#4caf50,#9be15d);
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 30px rgba(76,175,80,.6)}
+  50%{box-shadow:0 0 60px rgba(76,175,80,1)}
+}
+
+.stop{
+  background:rgba(255,255,255,.15);
+  color:white;
+  border:1px solid rgba(255,255,255,.3);
+}
+
+.stop:hover{
+  background:rgba(255,255,255,.3);
+}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  margin-top:50px;
+  font-size:1.05rem;
+  color:#cfd8e3;
+  line-height:1.8;
+  opacity:.9;
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:600px){
+  h1{font-size:2.6rem}
+  .card{padding:40px 25px}
+  .lyrics{font-size:1.15rem}
+  button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <div class="card">
+
+    <div class="candle">🕯️</div>
+    <h1>Silent Night</h1>
+    <div class="subtitle">A Christmas Hymn of Peace</div>
+
+    <div class="lyrics" id="lyrics">
+      <span>Silent night, holy night</span>
+      <span>All is calm, all is bright</span>
+      <span>Round yon virgin, mother and child</span>
+      <span>Holy infant so tender and mild</span>
+      <span>Sleep in heavenly peace</span>
+      <span>Sleep in heavenly peace</span>
+    </div>
+
+    <div class="controls">
+      <button class="play" id="playBtn">🎵 Play</button>
+      <button class="stop" id="stopBtn">⏹ Stop</button>
+    </div>
+
+    <div class="footer">
+      <p><strong>This webpage was lovingly created by Ahaji Abuu.</strong></p>
+      <p style="margin-top:15px;">
+        As the gentle melody of <em>Silent Night</em> fills the air, may your heart be wrapped
+        in peace, hope, and quiet joy.<br>
+        May this Christmas bring rest to weary souls, light to dark moments,
+        and love to every home.
+      </p>
+      <p style="margin-top:20px;font-weight:bold;">
+        🎄 Merry Christmas and blessings of the season 🎄
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ---------- STARS ---------- */
+const stars=document.getElementById("stars");
+const STAR_COUNT = window.innerWidth < 768 ? 40 : 70;
+
+for(let i=0;i<STAR_COUNT;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.width=s.style.height=Math.random()*3+1+"px";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*5+"s";
+  stars.appendChild(s);
+}
+
+/* ---------- AUDIO ---------- */
+const audio=new Audio("silent-night.mp3");
+audio.volume=0;
+audio.preload="auto";
+
+const playBtn=document.getElementById("playBtn");
+const stopBtn=document.getElementById("stopBtn");
+const lines=[...document.querySelectorAll(".lyrics span")];
+
+let isPlaying = false;
+
+function fadeIn(){
+  let v = 0;
+  function step(){
+    v += 0.008;
+    audio.volume = Math.min(v, 0.85);
+    if(v < 0.85) requestAnimationFrame(step);
+  }
+  step();
+}
+
+function fadeOut(){
+  function step(){
+    audio.volume -= 0.04;
+    if(audio.volume <= 0){
+      audio.pause();
+      audio.currentTime = 0;
+    } else {
+      requestAnimationFrame(step);
+    }
+  }
+  step();
+}
+
+playBtn.onclick=()=>{
+  if(isPlaying) return;
+  isPlaying = true;
+  audio.play();
+  fadeIn();
+  playBtn.classList.add("playing");
+  playBtn.textContent="🎵 Playing…";
+  lines.forEach((l,i)=>setTimeout(()=>l.classList.add("show"),i*1200));
+};
+
+stopBtn.onclick=()=>{
+  isPlaying = false;
+  fadeOut();
+  playBtn.classList.remove("playing");
+  playBtn.textContent="🎵 Play";
+  lines.forEach(l=>l.classList.remove("show"));
+};
+
+audio.onended=()=>stopBtn.click();
+</script>
+
+</body>
+</html>
